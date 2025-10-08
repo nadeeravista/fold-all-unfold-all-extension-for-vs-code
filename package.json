@@ -1,0 +1,39 @@
+{
+  "name": "fold-unfold-both",
+  "displayName": "Fold & Unfold All",
+  "version": "1.0.0",
+  "publisher": "yourname",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "foldUnfold.fold",
+        "title": "Fold All"
+      },
+      {
+        "command": "foldUnfold.unfold",
+        "title": "Unfold All"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "foldUnfold.fold",
+          "group": "navigation",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "foldUnfold.unfold",
+          "group": "navigation",
+          "when": "editorTextFocus"
+        }
+      ]
+    }
+  }
+}
